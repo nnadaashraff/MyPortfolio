@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nada Ashraf Mossad | Data Detective</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f2f0e4; 
+            --text-main: #1a1a1a;
+            --accent-gold: #c5a059;
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            /* دمج الخلفيات */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+        }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 80px; position: fixed; width: 100%; top: 0;
+            background: rgba(242, 240, 228, 0.95); z-index: 1000;
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 20px; height: 20px; border: 2px solid #000; border-radius: 50% 0; }
+        .logo-text { font-size: 11px; font-weight: bold; text-transform: uppercase; }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: #000; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+
+        section { min-height: 100vh; padding: 120px 10%; display: flex; flex-direction: column; justify-content: center; position: relative; }
+
+        /* Hero */
+        #home h1 { font-family: 'Playfair Display', serif; font-size: clamp(50px, 8vw, 90px); line-height: 0.8; margin-bottom: 15px; }
+        .job-title { font-size: 24px; font-weight: 300; letter-spacing: 5px; margin-bottom: 25px; }
+        .tagline { font-size: 18px; font-style: italic; color: #666; max-width: 600px; border-left: 2px solid #000; padding-left: 20px; margin-bottom: 40px; }
+        
+        /* زرار متناسق */
+        .hero-btn { 
+            display: inline-block; padding: 12px 28px; border: 1.5px solid #000; 
+            text-decoration: none; color: #000; font-weight: 600; font-size: 14px;
+            width: fit-content; transition: 0.3s; 
+        }
+        .hero-btn:hover { background: #000; color: #fff; }
+
+        .magnifier {
+            position: absolute; right: 15%; top: 25%; width: 180px; height: 180px;
+            border: 8px solid #333; border-radius: 50%; opacity: 0.1;
+            display: flex; align-items: center; justify-content: center; font-size: 70px;
+            animation: float 6s infinite ease-in-out; pointer-events: none;
+        }
+        @keyframes float { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-30px, 50px); } }
+
+        /* About Section */
+        #about { display: flex; flex-direction: row; gap: 60px; align-items: center; }
+        .profile-container { flex: 1; }
+        /* إطار انسيابي */
+        .profile-img { 
+            width: 100%; max-width: 380px; border-radius: 12px; 
+            border: 1px solid rgba(0,0,0,0.1); padding: 8px; background: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .about-content { flex: 1.5; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 30px; }
+        .about-content p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; text-align: justify; }
+        .bold-text { font-weight: 700; }
+
+        /* Education & Skills */
+        .edu-card { background: rgba(255,255,255,0.4); padding: 40px; border: 1px solid #ddd; margin-bottom: 40px; border-radius: 8px; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .skill-box { padding: 30px; border: 1px solid #000; background: #fff; border-radius: 4px; transition: 0.3s; }
+        .skill-box:hover { box-shadow: 8px 8px 0px var(--accent-gold); }
+
+        /* Services مع تفاعلات */
+        .services-container { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .service-item { border: 1px solid #000; padding: 30px; background: #fff; transition: 0.4s ease; border-radius: 4px; }
+        .service-item:hover { transform: translateY(-5px); background: #fdfdfd; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: var(--accent-gold); }
+        .service-item h4 { font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 20px; color: var(--accent-gold); }
+
+        /* Projects */
+        .project-case { display: flex; gap: 40px; align-items: center; background: #fff; border: 1px solid #000; padding: 40px; border-radius: 8px; }
+        .project-image-box { flex: 1; }
+        .project-image-box img { width: 100%; border-radius: 4px; }
+        .case-content { flex: 1; }
+        .btn-decode { display: inline-block; margin-top: 20px; padding: 12px 25px; background: #000; color: #fff; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .btn-decode:hover { background: var(--accent-gold); }
+
+        /* Contact رجوع الخط */
+        #contact { background: #000; color: #fff; text-align: center; padding: 100px 10%; }
+        #contact h2 { font-family: 'Playfair Display', serif; font-size: 38px; margin-bottom: 20px; }
+        .contact-links { display: flex; justify-content: center; gap: 30px; margin-top: 30px; }
+        .contact-links a { color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 5px; transition: 0.3s; }
+        .contact-links a:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+
+        @media (max-width: 900px) {
+            #about, .project-case, .skills-grid, .services-container { flex-direction: column; display: block; }
+            nav { padding: 20px; } nav ul { display: none; }
+            .profile-container { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <div class="logo-icon"></div>
+            <div class="logo-text">Insights Drive<br>Decisions..</div>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Toolbox</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="magnifier">🔍</div>
+        <h1>NADA ASHRAF MOSSAD</h1>
+        <h2 class="job-title">DATA ANALYST</h2>
+        <p class="tagline">Your Lens Into Data: Decoding the Mystery, Defining the Strategy.</p>
+        <a href="#projects" class="hero-btn">VIEW MY WORK</a>
+    </section>
+
+    <section id="about">
+        <div class="profile-container">
+            <img src="my-photo.jpg" alt="Nada Ashraf Mossad" class="profile-img">
+        </div>
+        <div class="about-content">
+            <h2 class="section-title">Case File: The Mindset</h2>
+            <p>I've always had a lifelong passion for complex problem-solving, decoding mysteries, and tackling logical puzzles. This innate curiosity led me to <span class="bold-text">graduate 1st in my class in Dentistry</span>.</p>
+            <p>Today, I’ve pivoted that same '<span class="bold-text">detective mindset</span>' toward Data Analysis, bridging the gap between curiosity and technical expertise. I look for the hidden story within raw data, turning it into actionable insights using a meticulous, <span class="bold-text">detail-oriented approach</span>.</p>
+            <p>I offer a <span class="bold-text">personal commitment</span> to every client—treating your business challenges as my own. I dive deep into data cleaning, validation, exploratory analysis, and visualization with a level of focus that ensures no detail is overlooked, helping you make high-impact, data-driven decisions.</p>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-card">
+            <h3>Digital Egypt Pioneers Initiative (DEPI) -- Google Data Analysis Trainee</h3>
+            <ul style="margin-top:15px; padding-left:20px; line-height: 1.8;">
+                <li>Mastery of data analysis tools including SQL, Python, and Tableau.</li>
+                <li>Hands-on experience with real-world datasets and business case studies.</li>
+                <li>Comprehensive training on data cleaning, visualization, and statistical interpretation.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Toolbox & Strengths</h2>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <h3>Technical Toolbox</h3>
+                <ul style="list-style:none; line-height:2;">
+                    <li>• SQL & Python for data manipulation</li>
+                    <li>• Data visualization & storytelling: Power BI, Tableau</li>
+                    <li>• Advanced Excel (Pivot tables, VLOOKUP) for quick insights</li>
+                    <li>• Statistical analysis: Hypothesis testing, probability, descriptive statistics</li>
+                </ul>
+            </div>
+            <div class="skill-box">
+                <h3>Analytical Strengths</h3>
+                <ul style="list-style:none; line-height:2;">
+                    <li>• Attention to detail</li>
+                    <li>• Data cleaning and wrangling</li>
+                    <li>• Critical thinking & pattern discovery</li>
+                    <li>• Diagnostic problem solving</li>
+                    <li>• Effective communication & active listening</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Offered Services</h2>
+        <p style="margin-bottom: 30px; font-style: italic;">"Uncovering hidden truths within your data to solve your complex business mysteries"</p>
+        <div class="services-container">
+            <div class="service-item">
+                <h4>1. End-to-End Data Analysis</h4>
+                <p>Taking your raw, messy data and transforming it into a clear, strategic roadmap.</p>
+            </div>
+            <div class="service-item">
+                <h4>2. Custom Interactive Dashboards</h4>
+                <p>To monitor business performance at a glance and drill down into the smallest details.</p>
+            </div>
+            <div class="service-item">
+                <h4>3. Exploratory Data Analysis</h4>
+                <p>Using my "detective mindset", I help you understand the why behind your data to decrease risks and identify new growth opportunities.</p>
+            </div>
+            <div class="service-item">
+                <h4>4. Data Cleaning & Optimization</h4>
+                <p>Ensuring your datasets are accurate, consistent, and ready for high-level decision-making.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Case Files</h2>
+        <div class="project-case">
+            <div class="project-image-box">
+                <img src="dashboard.png" alt="Superstore Dashboard">
+            </div>
+            <div class="case-content">
+                <h3>Superstore Sales Detective: From Chaos to Clarity</h3>
+                <p><strong>The Challenge:</strong> The business was struggling with unpredictable shipping delays and a lack of visibility into sales fluctuations.</p>
+                <p style="margin-top:10px;"><strong>The Result:</strong> Identified that first-class shipping mode was responsible for 96% of late deliveries. The West region is our strongest market. Sales show cyclical seasonality peaks toward the end of each year.</p>
+                <a href="https://docs.google.com/spreadsheets/d/1hF5OngN7FQ4cW8YzzcifZ6RFOfcD8XrA/edit?usp=sharing" target="_blank" class="btn-decode">DECODE CASE →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Untangling Your Data Knots is a Message Away!</h2>
+        <p style="margin-top:10px; opacity: 0.8;">Reach Out Now to Turn Your complex challenges into clear, actionable strategies</p>
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/nnadaashraff" target="_blank">LinkedIn</a>
+            <a href="https://wa.me/201280455754" target="_blank">WhatsApp</a>
+            <a href="mailto:nadaashraf1615@gmail.com">Email Me</a>
+        </div>
+    </section>
+
+</body>
+</html>
